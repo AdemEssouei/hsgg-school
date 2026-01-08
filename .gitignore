@@ -1,0 +1,24 @@
+# System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project Specific
+vendor/
+node_modules/
+.env
+
+# User Uploads (Keep the directories, but ignore contents)
+uploads/*
+!uploads/.gitkeep
+pdfs/*
+!pdfs/.gitkeep
+
+# Logs
+*.log

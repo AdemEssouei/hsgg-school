@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0b1f3a, #123e6d);
+    color: white;
+    /* Changed height to min-height to allow scrolling on small phones */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    width: 900px;
+    /* Added max-width so it doesn't overflow horizontally on tablets */
+    max-width: 95%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.text-box, .form-box {
+    flex: 1;
+    min-width: 300px;
+    padding: 60px;
+}
+
+.text-box h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.text-box p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.note {
+    color: #cdddf6;
+    margin-top: 20px;
+}
+
+.form-box {
+    background: rgba(255, 255, 255, 0.1);
+    text-align: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-img {
+    width: 80px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    position: relative;
+    margin: 15px auto;
+    width: 100%; /* Changed from 80% to 100% relative to container padding */
+    max-width: 320px; /* Ensures it doesn't get too wide */
+}
+
+.input-group input {
+    width: 100%;
+    /* Adjusted padding to make room for icon on right */
+    padding: 12px 45px 12px 15px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 1em;
+    color: #333;
+}
+
+/* Icon positioning */
+.icon {
+    position: absolute;
+    right: 15px; /* Icon stays on the right inside the input */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2em;
+    color: #123e6d;
+    z-index: 10;
+}
+
+.btn {
+    width: 100%; /* Matches input width */
+    max-width: 320px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #0b1f3a;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.2s ease;
+}
+
+.btn:hover {
+    background: #e0e0e0;
+}
+
+.switch {
+    margin-top: 20px;
+    color: #d1d1d1;
+}
+
+.switch a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.toggle-password {
+    cursor: pointer;
+    user-select: none;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.toggle-password.showing {
+    opacity: 1;
+}
+
+.error-message {
+    background: #ff4444;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- MOBILE FIXES --- */
+@media (max-width: 768px) {
+    body {
+        /* Allow body to grow so we can scroll on phone */
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .container {
+        flex-direction: column;
+        width: 90%;
+        /* Remove fixed height constraints */
+        height: auto;
+    }
+
+    .text-box {
+        padding: 30px 20px 10px 20px; /* Less padding */
+        text-align: center;
+        flex: none; /* Stop it from stretching weirdly */
+    }
+
+    .text-box h1 {
+        font-size: 1.8em; /* Smaller title */
+        margin-bottom: 5px;
+    }
+
+    /* Hide the long paragraph text on mobile to save space */
+    .text-box p, .text-box .note {
+        display: none;
+    }
+
+    /* Re-display just the welcome message if you want, or keep it hidden */
+    .text-box p:first-of-type {
+        display: block;
+        font-size: 0.9em;
+        margin-bottom: 0;
+    }
+
+    .form-box {
+        padding: 30px 20px;
+        border-left: none; /* Remove side border */
+        border-top: 1px solid rgba(255, 255, 255, 0.1); /* Add top border */
+    }
+
+    .logo-img {
+        width: 60px; /* Smaller logo */
+        margin-bottom: 20px;
+    }
+}

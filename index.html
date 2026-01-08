@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willkommen - HSGG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            /* ORIGINAL COLORS RESTORED */
+            background: linear-gradient(135deg, #2c5f7f 0%, #1e4459 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px; /* Essential for mobile edges */
+        }
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .logo-img {
+            width: 100px;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        /* Container to handle mobile stacking */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            /* ORIGINAL TEXT COLOR */
+            color: #2c5f7f;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+            min-width: 140px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 600px) {
+            .welcome-box {
+                padding: 2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            /* Stack buttons vertically on phone */
+            .btn-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+                margin: 0; /* Remove default margins to align cleanly */
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="welcome-box">
+    <img src="images/HSGG-Logo.png" alt="HSGG Logo" class="logo-img">
+    <h1>Willkommen bei HSGG</h1>
+    <p>Bitte melden Sie sich an, um auf die Lernmaterialien zuzugreifen.</p>
+
+    <div class="btn-container">
+        <a href="login.php" class="btn">Anmelden</a>
+        <a href="register.php" class="btn btn-secondary">Registrieren</a>
+    </div>
+</div>
+</body>
+</html>
